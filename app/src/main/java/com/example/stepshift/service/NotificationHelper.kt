@@ -58,7 +58,7 @@ class NotificationHelper(private val context: Context) {
 
         val distanceKm = "%.2f km".format(snapshot.totalDistanceMeters / 1000.0)
         val speedStr = "%.1f km/h".format(snapshot.speedKmH)
-        val contentText = "Distance: $distanceKm | Steps: ${snapshot.currentSteps} 步 | Pace: $speedStr"
+        val contentText = "Distance: $distanceKm | Steps: ${snapshot.currentSteps} steps | Pace: $speedStr"
         val subText = "Elapsed: ${snapshot.formatElapsedTime()} | Remaining: ${snapshot.formatRemainingTime()}"
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
