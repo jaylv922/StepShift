@@ -83,14 +83,14 @@ class ZeppApiClient {
 
         client.newCall(request).execute().use { response ->
             if (response.code != 303) {
-                return null to "登录异常，服务器返回 ${response.code}"
+                return null to "Login error: server returned ${response.code}"
             }
-            val location = response.header("Location") ?: return null to "登录异常：无重定向"
+            val location = response.header("Location") ?: return null to "Login error: no redirect was returned"
             // NOTE: access/error may be the LAST query parameter (no trailing '&')
             val access = Regex("(?<=access=)[^&]+").find(location)?.value
             if (access != null) return access to null
             val error = Regex("(?<=error=)[^&]+").find(location)?.value
-            return null to "账号或密码错误 (${error ?: "未知错误"})"
+            return null to "Incorrect account or password (${error ?: "Unknown error"})"
         }
     }
 
@@ -129,22 +129,22 @@ class ZeppApiClient {
             .build()
 
         client.newCall(request).execute().use { response ->
-            val body = response.body?.string() ?: return null to "客户端登录无响应"
+            val body = response.body?.string() ?: return null to "No response from client login"
             val json = try {
                 JSONObject(body)
             } catch (e: Exception) {
-                return null to "客户端登录响应解析失败 (${response.code})"
+                return null to "Failed to parse client login response (${response.code})"
             }
             val result = json.optString("result", "")
             if (result != "ok") {
-                return null to "客户端登录失败: $result"
+                return null to "Client login failed: $result"
             }
-            val tokenInfo = json.optJSONObject("token_info") ?: return null to "缺少 token_info"
+            val tokenInfo = json.optJSONObject("token_info") ?: return null to "Missing token_info"
             val loginToken = tokenInfo.optString("login_token", "")
             val appToken = tokenInfo.optString("app_token", "")
             val userId = tokenInfo.optString("user_id", "")
             if (loginToken.isEmpty() || appToken.isEmpty() || userId.isEmpty()) {
-                return null to "token_info 不完整"
+                return null to "token_info is incomplete"
             }
             return ZeppTokens(userId, loginToken, appToken) to null
         }
@@ -173,18 +173,18 @@ class ZeppApiClient {
 
         client.newCall(request).execute().use { response ->
             if (response.code != 200) {
-                return false to "步数上传异常: HTTP ${response.code}"
+                return false to "Step upload error: HTTP ${response.code}"
             }
-            val respBody = response.body?.string() ?: return false to "步数上传无响应"
+            val respBody = response.body?.string() ?: return false to "No response from step upload"
             val message = try {
                 JSONObject(respBody).optString("message", "")
             } catch (e: Exception) {
-                return false to "步数上传响应解析失败"
+                return false to "Failed to parse step upload response"
             }
             return if (message == "success") {
                 true to null
             } else {
-                false to "步数上传被拒绝: $message"
+                false to "Step upload rejected: $message"
             }
         }
     }
@@ -209,9 +209,9 @@ class ZeppApiClient {
 
                 if (tokens == null) {
                     val (accessToken, loginError) = loginAccessToken(email, password)
-                    if (accessToken == null) return@withContext (loginError ?: "登录失败")
+                    if (accessToken == null) return@withContext (loginError ?: "Login failed")
                     val (t, grantError) = grantLoginTokens(accessToken)
-                    if (t == null) return@withContext (grantError ?: "令牌获取失败")
+                    if (t == null) return@withContext (grantError ?: "Failed to obtain token")
                     tokens = t
                 }
 
@@ -235,10 +235,10 @@ class ZeppApiClient {
                     cachedTokens = tokens
                     null
                 } else {
-                    uploadError ?: "步数上传失败"
+                    uploadError ?: "Step upload failed"
                 }
             } catch (e: Exception) {
-                "网络异常: ${e.message}"
+                "Network error: ${e.message}"
             }
         }
     }
