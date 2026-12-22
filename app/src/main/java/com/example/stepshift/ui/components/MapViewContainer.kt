@@ -297,7 +297,7 @@ fun MapViewContainer(
                     if (startPoint != null) {
                         val marker = Marker(mapView).apply {
                             position = startPoint.toMapGeoPoint()
-                            title = "S点"
+                            title = "Start"
                             icon = startMarkerIcon
                             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                         }
@@ -314,7 +314,7 @@ fun MapViewContainer(
                     if (endPoint != null) {
                         val marker = Marker(mapView).apply {
                             position = endPoint.toMapGeoPoint()
-                            title = "E点"
+                            title = "End"
                             icon = endMarkerIcon
                             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                         }
@@ -332,7 +332,7 @@ fun MapViewContainer(
                     if (mockPoint != null) {
                         val marker = Marker(mapView).apply {
                             position = mockPoint.toMapGeoPoint()
-                            title = "V拟位置 (定点)"
+                            title = "Virtual location (fixed)"
                             icon = mockMarkerIcon
                             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                         }
