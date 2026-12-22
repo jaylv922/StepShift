@@ -59,7 +59,7 @@ object TileSourceManager {
     }
 
     /**
-     * Official OpenStreetMap标准瓦片 (proxy may be required)
+     * Official OpenStreetMap standard tiles (proxy may be required)
      */
     val OSM_MAPNIK: ITileSource = TileSourceFactory.MAPNIK
 
