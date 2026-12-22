@@ -69,7 +69,7 @@ fun SearchBarOverlay(
                     onValueChange = onQueryChange,
                     placeholder = {
                         Text(
-                            text = "搜索地点、道路或输入经纬度...",
+                            text = "Search for a place or street, or enter coordinates...",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -95,7 +95,7 @@ fun SearchBarOverlay(
                     IconButton(onClick = onClearQuery, modifier = Modifier.size(32.dp)) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "清除",
+                            contentDescription = "Clear",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -187,7 +187,7 @@ private fun SearchResultRow(
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             ) {
-                Text(text = "设为起点", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text(text = "Set as start", fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
 
             FilledTonalButton(
@@ -200,7 +200,7 @@ private fun SearchResultRow(
                     contentColor = MaterialTheme.colorScheme.onErrorContainer
                 )
             ) {
-                Text(text = "设为终点", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text(text = "Set as destination", fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
