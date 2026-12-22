@@ -25,10 +25,10 @@ class NotificationHelper(private val context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "StepShift 运动仿真常驻通知",
+                "StepShift movement simulation",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "实时显示步数、运动距离、配速与仿真进度"
+                description = "Live steps, distance, pace, and simulation progress"
                 setShowBadge(false)
                 enableLights(false)
                 enableVibration(false)
@@ -50,16 +50,16 @@ class NotificationHelper(private val context: Context) {
 
         val isRunning = snapshot.status == SimulationStatus.RUNNING
         val title = when (snapshot.status) {
-            SimulationStatus.RUNNING -> "StepShift 正在运动仿真中..."
-            SimulationStatus.PAUSED -> "StepShift 仿真已暂停"
-            SimulationStatus.COMPLETED -> "StepShift 仿真已完成 ✅"
-            SimulationStatus.IDLE -> "StepShift 待命中"
+            SimulationStatus.RUNNING -> "StepShift movement simulation is running..."
+            SimulationStatus.PAUSED -> "StepShift simulation paused"
+            SimulationStatus.COMPLETED -> "StepShift simulation completed ✅"
+            SimulationStatus.IDLE -> "StepShift is idle"
         }
 
         val distanceKm = "%.2f km".format(snapshot.totalDistanceMeters / 1000.0)
         val speedStr = "%.1f km/h".format(snapshot.speedKmH)
-        val contentText = "里程: $distanceKm | 步数: ${snapshot.currentSteps} 步 | 配速: $speedStr"
-        val subText = "耗时: ${snapshot.formatElapsedTime()} | 剩余: ${snapshot.formatRemainingTime()}"
+        val contentText = "Distance: $distanceKm | Steps: ${snapshot.currentSteps} 步 | Pace: $speedStr"
+        val subText = "Elapsed: ${snapshot.formatElapsedTime()} | Remaining: ${snapshot.formatRemainingTime()}"
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setContentTitle(title)
@@ -82,7 +82,7 @@ class NotificationHelper(private val context: Context) {
                 pauseIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            builder.addAction(android.R.drawable.ic_media_pause, "暂停", pausePending)
+            builder.addAction(android.R.drawable.ic_media_pause, "Pause", pausePending)
         } else if (snapshot.status == SimulationStatus.PAUSED) {
             val resumeIntent = Intent(context, MockForegroundService::class.java).apply {
                 action = MockForegroundService.ACTION_RESUME
@@ -93,7 +93,7 @@ class NotificationHelper(private val context: Context) {
                 resumeIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            builder.addAction(android.R.drawable.ic_media_play, "继续", resumePending)
+            builder.addAction(android.R.drawable.ic_media_play, "Resume", resumePending)
         }
 
         // Action 2: Stop (only meaningful while a run is active)
@@ -107,7 +107,7 @@ class NotificationHelper(private val context: Context) {
                 stopIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            builder.addAction(android.R.drawable.ic_menu_close_clear_cancel, "结束", stopPending)
+            builder.addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", stopPending)
         }
 
         return builder.build()
@@ -157,13 +157,13 @@ class NotificationHelper(private val context: Context) {
         )
 
         return NotificationCompat.Builder(context, CHANNEL_ID)
-            .setContentTitle("StepShift 定点位置注入中...")
-            .setContentText("虚拟位置已锁定: %.5f, %.5f".format(point.latitude, point.longitude))
+            .setContentTitle("StepShift fixed-location injection active...")
+            .setContentText("Virtual location locked: %.5f, %.5f".format(point.latitude, point.longitude))
             .setSmallIcon(android.R.drawable.ic_dialog_map)
             .setContentIntent(openAppPendingIntent)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "结束", stopPending)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop", stopPending)
             .build()
     }
 
