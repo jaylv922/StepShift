@@ -173,7 +173,7 @@ fun OverrideStatusCard(
                     }
                 }
                 Spacer(modifier = Modifier.weight(1f))
-                CompactEditButton(onClick = onEditSteps, label = "改Steps")
+                CompactEditButton(onClick = onEditSteps, label = "Edit steps")
             }
 
             HorizontalDivider(
@@ -230,7 +230,7 @@ fun OverrideStatusCard(
                     }
                 }
                 Spacer(modifier = Modifier.weight(1f))
-                CompactEditButton(onClick = onEditLocation, label = "改Location")
+                CompactEditButton(onClick = onEditLocation, label = "Edit location")
                 Spacer(modifier = Modifier.width(2.dp))
                 IconButton(onClick = onToggleExpand, modifier = Modifier.size(26.dp)) {
                     Icon(
@@ -330,7 +330,7 @@ fun StepOverrideDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "单独修改Steps",
+                            text = "单独修Edit steps",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -354,12 +354,12 @@ fun StepOverrideDialog(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "Hardware step-counter sensor (since boot): " + (sensorSteps?.let { "%,d steps".format(it) } ?: "不可用"),
+                            text = "Hardware step-counter sensor (since boot): " + (sensorSteps?.let { "%,d steps".format(it) } ?: "Unavailable"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = if (overrideSteps != null) "当前虚拟Steps: %,d steps".format(overrideSteps) else "尚Not set虚拟Steps",
+                            text = if (overrideSteps != null) "Current virtual steps: %,d".format(overrideSteps) else "No virtual step count set",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
                             color = if (overrideSteps != null) MaterialTheme.colorScheme.secondary
@@ -371,7 +371,7 @@ fun StepOverrideDialog(
                 OutlinedTextField(
                     value = input,
                     onValueChange = { input = it.filter { ch -> ch.isDigit() }.take(9) },
-                    label = { Text("目标Steps") },
+                    label = { Text("Target steps") },
                     suffix = { Text("steps") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -393,7 +393,7 @@ fun StepOverrideDialog(
                     onCheckedChange = { onChannelsChange(it, chZepp, chLsposed) }
                 )
                 ChannelCheckRow(
-                    label = "小米运动云同steps (微信/QQ/支付宝)",
+                    label = "Zepp cloud sync (supported apps)",
                     checked = chZepp,
                     onCheckedChange = { onChannelsChange(chHealthConnect, it, chLsposed) }
                 )
@@ -422,7 +422,7 @@ fun StepOverrideDialog(
                         modifier = Modifier.fillMaxWidth()
                     )
                     Text(
-                        text = "需在微信「我→设置→通用→辅助功能→微信运动→数据来源」中绑定小米运动，同steps后排行榜即显示该Steps。",
+                        text = "Configure the supported data source in the receiving app. Availability and display of synchronized data depend on that service.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp
@@ -434,7 +434,7 @@ fun StepOverrideDialog(
                         text = if (lsposedModuleActive) {
                             "✓ Module active; sensor hook is running. Configure an authorized test app in the LSPosed scope and restart it."
                         } else {
-                            "⚠ 模块未激活或未安装：请在 LSPosed 管理器启用模块并勾选作用域 (详见 设置 → LSPosed Steps注入模块)，否则该渠道不会推送Steps。"
+                            "⚠ Module not active or not installed. Enable it in LSPosed Manager and configure an authorized test scope. This destination will otherwise be unavailable."
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = if (lsposedModuleActive) MaterialTheme.colorScheme.secondary
@@ -444,7 +444,7 @@ fun StepOverrideDialog(
                 }
 
                 Text(
-                    text = "Apply后将按所选渠道推送虚拟Steps（Health Connect 写入系统Steps页，与真实Steps叠加显示；小米运动走云端同steps；LSPosed 改传感器读数）。\n首次使用 Health Connect 请在系统「数据管理 → 数据源和优先级」中添加 StepShift。",
+                    text = "Applying this setting sends the configured test data to the selected destinations. Health Connect records are managed separately from the device's hardware sensor readings.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -564,7 +564,7 @@ fun LocationOverrideDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "单独修改Location",
+                            text = "单独修Edit location",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -596,7 +596,7 @@ fun LocationOverrideDialog(
                             )
                             Text(
                                 text = realLocation?.let { "%.5f, %.5f".format(it.latitude, it.longitude) }
-                                    ?: "未获取（Location未开启或不可用）",
+                                    ?: "未获取（Location未开启或Unavailable）",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (realLocation != null) MaterialTheme.colorScheme.onSurface
@@ -606,7 +606,7 @@ fun LocationOverrideDialog(
                         IconButton(onClick = onRefreshReal) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
-                                contentDescription = "刷新Real location",
+                                contentDescription = "Refresh real location",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -656,7 +656,7 @@ fun LocationOverrideDialog(
                     ) {
                         Icon(imageVector = Icons.Default.MyLocation, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("同steps真实", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                        Text("Use real location", style = MaterialTheme.typography.labelMedium, maxLines = 1)
                     }
                     OutlinedButton(
                         onClick = {
@@ -723,7 +723,7 @@ fun LocationOverrideDialog(
                     ) {
                         Icon(imageVector = Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Apply坐标", fontWeight = FontWeight.Bold)
+                        Text("Apply coordinates", fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -743,7 +743,7 @@ fun LocationOverrideDialog(
                         )
                         Text(
                             text = if (isSimulating) "Unavailable during simulation; the route controls location"
-                            else "开启后其他 App 的Location将被持续固定在Virtual location",
+                            else "When enabled, other apps receive the selected virtual location",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 11.sp
