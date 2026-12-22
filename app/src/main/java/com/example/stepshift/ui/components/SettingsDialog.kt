@@ -71,14 +71,14 @@ fun SettingsDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "参数与特权设置",
+                            text = "Settings and privileges",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "关闭")
+                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close")
                     }
                 }
 
@@ -87,7 +87,7 @@ fun SettingsDialog(
                 // Section 1: Root & Mock Privilege
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Root (SU) 特权状态",
+                        text = "Root (SU) status",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -107,9 +107,9 @@ fun SettingsDialog(
                         ) {
                             Text(
                                 text = when (isRootAvailable) {
-                                    true -> "已获取 Root 特权 (UID: 0)"
-                                    false -> "未检测到 Root 权限"
-                                    null -> "正在检测 Root 权限..."
+                                    true -> "Root access granted (UID: 0)"
+                                    false -> "Root access not detected"
+                                    null -> "Checking root access..."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (isRootAvailable == true) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.error
@@ -121,7 +121,7 @@ fun SettingsDialog(
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                             ) {
-                                Text("一键赋权", style = MaterialTheme.typography.labelSmall)
+                                Text("Grant permissions", style = MaterialTheme.typography.labelSmall)
                             }
                         }
                     }
@@ -135,7 +135,7 @@ fun SettingsDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "LSPosed 步数注入模块",
+                            text = "LSPosed step-sensor module",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -143,7 +143,7 @@ fun SettingsDialog(
                         IconButton(onClick = onRefreshSystemStatus, modifier = Modifier.size(22.dp)) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
-                                contentDescription = "重新检测",
+                                contentDescription = "Check again",
                                 modifier = Modifier.size(16.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -177,11 +177,11 @@ fun SettingsDialog(
                                 Text(
                                     text = when {
                                         moduleStatus.active ->
-                                            "已激活 · 传感器钩子运行中" +
+                                            "Active · sensor hook running" +
                                                     (moduleStatus.versionName?.let { " (v$it)" } ?: "")
                                         moduleStatus.installed ->
-                                            "已安装" + (moduleStatus.versionName?.let { " v$it" } ?: "") + " · 未激活"
-                                        else -> "未安装模块"
+                                            "Installed" + (moduleStatus.versionName?.let { " v$it" } ?: "") + " · inactive"
+                                        else -> "Module not installed"
                                     },
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = FontWeight.Bold,
@@ -190,18 +190,18 @@ fun SettingsDialog(
                                 Text(
                                     text = when {
                                         moduleStatus.active ->
-                                            "虚拟步数可注入微信/QQ/支付宝 (作用域内需勾选目标应用)"
+                                            "The module can provide simulated sensor data to apps included in its LSPosed scope."
                                         moduleStatus.installed ->
-                                            "请在 LSPosed 管理器启用模块，作用域勾选 StepShift 及目标应用，然后强行停止并重启对应应用"
+                                            "Enable the module in LSPosed Manager, configure StepShift and an authorized test app in its scope, then force-stop and restart the test app."
                                         else ->
-                                            "安装 xposed 模块 APK 并在 LSPosed 中启用后，步数才能注入微信/QQ/支付宝"
+                                            "Install the companion module APK and enable it in LSPosed before testing sensor integration."
                                     },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 if (!moduleStatus.active && isLsposedChannelEnabled) {
                                     Text(
-                                        text = "当前已选择 LSPosed 推送渠道，但模块未生效，该渠道不会推送步数",
+                                        text = "LSPosed is selected, but the module is not active. This destination is unavailable.",
                                         style = MaterialTheme.typography.bodySmall,
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.error
@@ -214,7 +214,7 @@ fun SettingsDialog(
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                                 ) {
-                                    Text("打开管理器", style = MaterialTheme.typography.labelSmall)
+                                    Text("Open manager", style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         }
@@ -224,7 +224,7 @@ fun SettingsDialog(
                 // Section 1.6: Health Connect permission
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "系统健康 (Health Connect)",
+                        text = "Health Connect",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -255,9 +255,9 @@ fun SettingsDialog(
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
                                     text = when (hcWriteGranted) {
-                                        true -> "步数写入已授权"
-                                        false -> "未授予步数写入权限"
-                                        null -> "正在检测权限..."
+                                        true -> "Step write permission granted"
+                                        false -> "Step write permission not granted"
+                                        null -> "Checking permissions..."
                                     },
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = FontWeight.Bold,
@@ -265,7 +265,7 @@ fun SettingsDialog(
                                 )
                                 if (hcWriteGranted == false) {
                                     Text(
-                                        text = "虚拟步数将无法写入系统健康数据页",
+                                        text = "Step records cannot be written to Health Connect.",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -277,7 +277,7 @@ fun SettingsDialog(
                                     shape = RoundedCornerShape(8.dp),
                                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                                 ) {
-                                    Text("去授权", style = MaterialTheme.typography.labelSmall)
+                                    Text("Grant access", style = MaterialTheme.typography.labelSmall)
                                 }
                             }
                         }
@@ -292,12 +292,12 @@ fun SettingsDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "向系统注入真实 GPS",
+                            text = "Inject mock GPS locations into Android",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = "通过 TestProvider 与 Root 接口修改系统位置",
+                            text = "Modify system location using TestProvider and root access",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -311,7 +311,7 @@ fun SettingsDialog(
                 // Section 3: Cadence & Physics
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "运动生理学步频设置",
+                        text = "Cadence settings",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -323,7 +323,7 @@ fun SettingsDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "根据配速智能自适应步频",
+                            text = "Automatically adapt cadence to the selected pace",
                             style = MaterialTheme.typography.bodySmall
                         )
                         Switch(
@@ -336,7 +336,7 @@ fun SettingsDialog(
                         OutlinedTextField(
                             value = customCadence,
                             onValueChange = { customCadence = it.filter { ch -> ch.isDigit() } },
-                            label = { Text("固定步频 (步/分)") },
+                            label = { Text("Fixed cadence (steps/min)") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -346,7 +346,7 @@ fun SettingsDialog(
                 // Section 4: GPS Drift Intensity
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        text = "GPS 微漂移强度 (%.2f 米)".format(driftIntensity),
+                        text = "GPS micro-drift intensity (%.2f m)".format(driftIntensity),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -361,8 +361,8 @@ fun SettingsDialog(
 
                 // About line
                 Text(
-                    text = "StepShift v$appVersion · LSPosed 模块 " +
-                            (moduleStatus.versionName?.let { "v$it" } ?: "未安装"),
+                    text = "StepShift v$appVersion · LSPosed module " +
+                            (moduleStatus.versionName?.let { "v$it" } ?: "Not installed"),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth(),
@@ -388,7 +388,7 @@ fun SettingsDialog(
                         .height(48.dp),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("保存配置", fontWeight = FontWeight.Bold)
+                    Text("Save settings", fontWeight = FontWeight.Bold)
                 }
             }
         }
