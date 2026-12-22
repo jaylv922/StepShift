@@ -138,8 +138,8 @@ fun TelemetryDashboard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                SubMetricItem(label = "steps频", value = "${snapshot.cadenceSpm} spm")
-                SubMetricItem(label = "steps幅", value = "%.2fm".format(snapshot.strideLengthMeters))
+                SubMetricItem(label = "Cadence", value = "${snapshot.cadenceSpm} spm")
+                SubMetricItem(label = "Stride length", value = "%.2fm".format(snapshot.strideLengthMeters))
                 SubMetricItem(label = "Heading", value = "${snapshot.currentBearing.toInt()}° ${snapshot.getBearingCardinal()}")
                 SubMetricItem(
                     label = "Status",
