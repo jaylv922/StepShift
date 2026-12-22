@@ -199,9 +199,9 @@ class MainViewModel(
             val success = rootMock.grantMockPermissions(context)
             checkRootAccess()
             if (success) {
-                _toastMessage.emit("Root 提权成功：已自动授予模拟位置与后台运行特权")
+                _toastMessage.emit("Root access granted: mock-location and background-operation privileges were applied")
             } else {
-                _toastMessage.emit("Root 赋权完成 (部分指令已执行)")
+                _toastMessage.emit("Root permission setup completed (some commands were executed)")
             }
         }
     }
@@ -345,11 +345,11 @@ class MainViewModel(
     fun refreshRealLocation(silent: Boolean = false) {
         val ctx = appContext ?: return
         if (_isFixedInjectEnabled.value) {
-            if (!silent) viewModelScope.launch { _toastMessage.emit("定点注入开启中，真实定位已暂停读取") }
+            if (!silent) viewModelScope.launch { _toastMessage.emit("Fixed-location injection is starting; real-location reads are paused") }
             return
         }
         if (snapshot.value.status == SimulationStatus.RUNNING || snapshot.value.status == SimulationStatus.PAUSED) {
-            if (!silent) viewModelScope.launch { _toastMessage.emit("仿真运行中，由路线驱动虚拟位置") }
+            if (!silent) viewModelScope.launch { _toastMessage.emit("Simulation is running; the route controls the virtual location") }
             return
         }
 
@@ -406,9 +406,9 @@ class MainViewModel(
                     } else if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                         lm.requestSingleUpdate(LocationManager.NETWORK_PROVIDER, listener, null); true
                     } else false
-                    if (!fired && !silent) _toastMessage.emit("系统定位未开启，无法获取真实位置")
+                    if (!fired && !silent) _toastMessage.emit("System location is disabled; the real location cannot be retrieved")
                 } catch (e: Exception) {
-                    if (!silent) _toastMessage.emit("真实定位获取失败: ${e.message}")
+                    if (!silent) _toastMessage.emit("Failed to retrieve the real location: ${e.message}")
                 }
             }
         }
@@ -425,12 +425,12 @@ class MainViewModel(
             viewModelScope.launch {
                 _mapCenterEvent.emit(point)
                 if (!silent) {
-                    _toastMessage.emit("虚拟位置已初始化为当前真实位置")
+                    _toastMessage.emit("The virtual location was initialized to the current real location")
                 }
             }
         } else if (!silent) {
             viewModelScope.launch {
-                _toastMessage.emit("真实位置已刷新 (%.4f, %.4f)".format(point.latitude, point.longitude))
+                _toastMessage.emit("Real location refreshed (%.4f, %.4f)".format(point.latitude, point.longitude))
             }
         }
     }
@@ -445,7 +445,7 @@ class MainViewModel(
         persistOverrideState()
         viewModelScope.launch {
             _mapCenterEvent.emit(point)
-            _toastMessage.emit("虚拟位置已设置: %.5f, %.5f".format(point.latitude, point.longitude))
+            _toastMessage.emit("Virtual location set: %.5f, %.5f".format(point.latitude, point.longitude))
         }
         val ctx = appContext
         if (ctx != null && _isFixedInjectEnabled.value) {
@@ -457,7 +457,7 @@ class MainViewModel(
     fun syncMockToRealLocation() {
         val real = _deviceLocation.value
         if (real == null) {
-            viewModelScope.launch { _toastMessage.emit("尚未获取真实位置，无法同步") }
+            viewModelScope.launch { _toastMessage.emit("The real location has not been retrieved; cannot synchronize") }
             return
         }
         setMockLocation(real)
@@ -474,23 +474,23 @@ class MainViewModel(
             // B5: without Root/mock privilege the injection fails silently — refuse
             // to flip the switch and tell the user what to do instead.
             if (isRootAvailable.value != true) {
-                viewModelScope.launch { _toastMessage.emit("未获取 Root 权限，请先点顶部徽标一键赋权") }
+                viewModelScope.launch { _toastMessage.emit("Root access not detected. Tap the top badge to grant permissions first") }
                 checkRootAccess()
                 return
             }
             val point = _mockLocation.value ?: run {
-                viewModelScope.launch { _toastMessage.emit("请先设置虚拟位置，再开启定点注入") }
+                viewModelScope.launch { _toastMessage.emit("Set a virtual location before enabling fixed-location injection") }
                 return
             }
             MockForegroundService.startFixedService(context, point)
             _isFixedInjectEnabled.value = true
             persistOverrideState()
-            viewModelScope.launch { _toastMessage.emit("定点注入已开启：系统位置已锁定到虚拟位置") }
+            viewModelScope.launch { _toastMessage.emit("Fixed-location injection enabled: system location is locked to the virtual location") }
         } else {
             MockForegroundService.stopFixedService(context)
             _isFixedInjectEnabled.value = false
             persistOverrideState()
-            viewModelScope.launch { _toastMessage.emit("定点注入已关闭，系统定位恢复正常") }
+            viewModelScope.launch { _toastMessage.emit("Fixed-location injection disabled; system location restored") }
         }
     }
 
@@ -501,7 +501,7 @@ class MainViewModel(
         persistOverrideState()
         viewModelScope.launch {
             // Feedback first — the multi-pulse + root boost runs in the background (C1)
-            _toastMessage.emit("已推送虚拟步数: $steps 步")
+            _toastMessage.emit("Virtual step count sent: $steps 步")
             val ctx = appContext
             if (ctx != null) {
                 // Multiple pulses: some health apps only sample the counter on screen-on
@@ -523,10 +523,10 @@ class MainViewModel(
                 if (ensureHealthConnectPermission()) {
                     val ok = healthConnectWriter.applySteps(ctx, steps)
                     if (!ok) {
-                        _toastMessage.emit("Health Connect 步数写入失败")
+                        _toastMessage.emit("Failed to write steps to Health Connect")
                     }
                 } else {
-                    _toastMessage.emit("未获得 Health Connect 写入权限，请在系统页手动授权")
+                    _toastMessage.emit("Health Connect write permission not granted. Grant it manually in system settings")
                     // F5: root pm grant is a no-op for health permissions on some ROMs —
                     // fall back to the standard Health Connect home so the user can grant manually.
                     try {
@@ -542,12 +542,12 @@ class MainViewModel(
                 val email = _zeppEmail.value
                 val password = _zeppPassword.value
                 if (email.isBlank() || password.isBlank()) {
-                    _toastMessage.emit("未配置小米运动账号，已跳过云端同步")
+                    _toastMessage.emit("No Zepp account configured; cloud sync skipped")
                 } else {
                     val error = zeppClient.pushSteps(email, password, steps)
                     _toastMessage.emit(
-                        error?.let { "小米运动同步失败: $it" }
-                            ?: "小米运动云端同步成功，微信/QQ/支付宝稍后可见"
+                        error?.let { "Zepp sync failed: $it" }
+                            ?: "Zepp cloud sync succeeded; data may appear in supported apps later"
                     )
                 }
             }
@@ -633,10 +633,10 @@ class MainViewModel(
                 try {
                     context.startActivity(intent)
                 } catch (e: Exception) {
-                    _toastMessage.emit("无法打开 LSPosed 管理器: ${e.message}")
+                    _toastMessage.emit("Unable to open the LSPosed manager: ${e.message}")
                 }
             } else {
-                _toastMessage.emit("未检测到 LSPosed 管理器，请先安装 LSPosed")
+                _toastMessage.emit("LSPosed manager not found. Install LSPosed first")
             }
         }
     }
@@ -648,7 +648,7 @@ class MainViewModel(
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 context.startActivity(intent)
             } catch (e: Exception) {
-                _toastMessage.emit("无法打开 Health Connect 设置页")
+                _toastMessage.emit("Unable to open Health Connect settings")
             }
         }
     }
@@ -663,7 +663,7 @@ class MainViewModel(
             if (_chLsposed.value) {
                 syncLsposedSpoofFile()
             }
-            _toastMessage.emit("已清除虚拟步数")
+            _toastMessage.emit("Virtual step count cleared")
         }
     }
 
@@ -707,7 +707,7 @@ class MainViewModel(
         // Same guard as onMapClick: never rewire the route while a simulation is live
         if (snapshot.value.status == SimulationStatus.RUNNING || snapshot.value.status == SimulationStatus.PAUSED) {
             viewModelScope.launch {
-                _toastMessage.emit("仿真运行中，请先【结束】再修改路线")
+                _toastMessage.emit("Simulation is running. End it before changing the route")
             }
             return
         }
@@ -717,7 +717,7 @@ class MainViewModel(
             if (asStart) {
                 _startPoint.value = result.point
                 _selectionMode.value = SelectionMode.SET_END
-                _toastMessage.emit("已设置起点: ${result.shortTitle}")
+                _toastMessage.emit("Start point set: ${result.shortTitle}")
                 val end = _endPoint.value
                 if (end != null) {
                     calculateRoute(result.point, end)
@@ -725,7 +725,7 @@ class MainViewModel(
             } else {
                 _endPoint.value = result.point
                 _selectionMode.value = SelectionMode.NONE
-                _toastMessage.emit("已设置终点: ${result.shortTitle}")
+                _toastMessage.emit("Destination set: ${result.shortTitle}")
                 val start = _startPoint.value
                 if (start != null) {
                     calculateRoute(start, result.point)
@@ -744,9 +744,9 @@ class MainViewModel(
                 val mock = _mockLocation.value
                 if (mock != null) {
                     _mapCenterEvent.emit(mock)
-                    _toastMessage.emit("定点注入中，已居中到虚拟位置")
+                    _toastMessage.emit("Fixed-location injection active; centered on the virtual location")
                 } else {
-                    _toastMessage.emit("定点注入中，真实定位读取已停用")
+                    _toastMessage.emit("Fixed-location injection active; real-location reads are disabled")
                 }
                 return@launch
             }
@@ -755,7 +755,7 @@ class MainViewModel(
             val simPoint = snapshot.value.currentPoint
             if (simPoint != null && snapshot.value.status != SimulationStatus.IDLE) {
                 _mapCenterEvent.emit(simPoint)
-                _toastMessage.emit("已居中到当前运动仿真位置: %.4f, %.4f".format(simPoint.latitude, simPoint.longitude))
+                _toastMessage.emit("Centered on the current simulation position: %.4f, %.4f".format(simPoint.latitude, simPoint.longitude))
                 return@launch
             }
 
@@ -763,7 +763,7 @@ class MainViewModel(
             val start = _startPoint.value
             if (start != null && _endPoint.value != null) {
                 _mapCenterEvent.emit(start)
-                _toastMessage.emit("已居中到路线起点")
+                _toastMessage.emit("Centered on the route start")
                 return@launch
             }
 
@@ -806,7 +806,7 @@ class MainViewModel(
                 val point = GeoPoint(bestLoc.latitude, bestLoc.longitude, bestLoc.altitude)
                 _deviceLocation.value = point
                 _mapCenterEvent.emit(point)
-                _toastMessage.emit("已定位到当前位置 (%.4f, %.4f)".format(point.latitude, point.longitude))
+                _toastMessage.emit("Centered on the current location (%.4f, %.4f)".format(point.latitude, point.longitude))
             } else {
                 // Request a fresh one-shot update via Android LocationListener
                 try {
@@ -816,7 +816,7 @@ class MainViewModel(
                             _deviceLocation.value = p
                             viewModelScope.launch {
                                 _mapCenterEvent.emit(p)
-                                _toastMessage.emit("已获取实时 GPS 定位 (%.4f, %.4f)".format(p.latitude, p.longitude))
+                                _toastMessage.emit("Live GPS location acquired (%.4f, %.4f)".format(p.latitude, p.longitude))
                             }
                             lm.removeUpdates(this)
                         }
@@ -828,11 +828,11 @@ class MainViewModel(
                     } else if (lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
                         lm.requestSingleUpdate(LocationManager.NETWORK_PROVIDER, listener, null)
                     }
-                    _toastMessage.emit("正在请求卫星 GPS 定位，请稍候...")
+                    _toastMessage.emit("Requesting a satellite GPS fix. Please wait...")
                 } catch (e: Exception) {
                     val defaultPoint = GeoPoint(39.9042, 116.4074)
                     _mapCenterEvent.emit(defaultPoint)
-                    _toastMessage.emit("已移动至默认中心坐标")
+                    _toastMessage.emit("Moved to the default map center")
                 }
             }
         }
@@ -852,12 +852,12 @@ class MainViewModel(
         if (_isTrackingEnabled.value) {
             _isTrackingEnabled.value = false
             viewModelScope.launch {
-                _toastMessage.emit("已关闭视角追踪 (自由浏览地图)")
+                _toastMessage.emit("Map tracking disabled (free map browsing)")
             }
         } else {
             _isTrackingEnabled.value = true
             viewModelScope.launch {
-                _toastMessage.emit("已开启视角追踪 (持续跟随运动者)")
+                _toastMessage.emit("Map tracking enabled (following the moving position)")
             }
             fetchAndCenterDeviceLocation(context)
         }
@@ -870,9 +870,9 @@ class MainViewModel(
             viewModelScope.launch {
                 _toastMessage.emit(
                     if (_selectionMode.value == SelectionMode.SET_MOCK) {
-                        "仿真运行中，虚拟位置由路线驱动，请先【结束】"
+                        "Simulation is running and the route controls the virtual location. End it first"
                     } else {
-                        "仿真运行中，请先【结束】再修改路线"
+                        "Simulation is running. End it before changing the route"
                     }
                 )
             }
@@ -884,7 +884,7 @@ class MainViewModel(
                 _startPoint.value = point
                 _selectionMode.value = SelectionMode.SET_END
                 viewModelScope.launch {
-                    _toastMessage.emit("起点已设置，请在地图上点击选择【终点】")
+                    _toastMessage.emit("Start point set. Tap the map to choose the destination")
                 }
                 val currentEnd = _endPoint.value
                 if (currentEnd != null) {
@@ -895,7 +895,7 @@ class MainViewModel(
                 _endPoint.value = point
                 _selectionMode.value = SelectionMode.NONE
                 viewModelScope.launch {
-                    _toastMessage.emit("终点已设置，正在通过 OSRM 规划步行路网...")
+                    _toastMessage.emit("Destination set. Planning a walking route with OSRM...")
                 }
                 val currentStart = _startPoint.value
                 if (currentStart != null) {
@@ -906,7 +906,7 @@ class MainViewModel(
                 _startPoint.value = point
                 _selectionMode.value = SelectionMode.SET_END
                 viewModelScope.launch {
-                    _toastMessage.emit("起点已更新，请点击选择【终点】")
+                    _toastMessage.emit("Start point updated. Tap to choose the destination")
                 }
                 // Mirror the SET_START branch: replan immediately if an end point exists
                 val currentEnd = _endPoint.value
@@ -931,12 +931,12 @@ class MainViewModel(
                 _routeResult.value = route
                 engine.setRoute(route.points)
                 if (route.isFallbackDirect) {
-                    _toastMessage.emit("路网规划完成 (离线平滑降级模式)")
+                    _toastMessage.emit("Route planning complete (offline smooth-fallback mode)")
                 } else {
-                    _toastMessage.emit("路网规划成功：全长 ${route.formatDistanceKm()}，预计 ${route.formatDuration()}")
+                    _toastMessage.emit("Route planned successfully. Total distance: ${route.formatDistanceKm()}，预计 ${route.formatDuration()}")
                 }
             }.onFailure { error ->
-                _toastMessage.emit("路网规划失败: ${error.message}")
+                _toastMessage.emit("Route planning failed: ${error.message}")
             }
         }
     }
@@ -961,7 +961,7 @@ class MainViewModel(
         val route = _routeResult.value
         if (route == null || route.points.isEmpty()) {
             viewModelScope.launch {
-                _toastMessage.emit("请先在地图上选择起点和终点规划路线！")
+                _toastMessage.emit("Select a start point and destination on the map before planning a route!")
             }
             return
         }
