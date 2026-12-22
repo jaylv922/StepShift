@@ -118,7 +118,7 @@ fun ControlPanel(
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
-                                text = "请点击地图设置【虚拟位置】",
+                                text = "Tap the map to set the virtual location",
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 maxLines = 1,
@@ -131,7 +131,7 @@ fun ControlPanel(
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = "正在规划路网...",
+                                text = "Planning route...",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 maxLines = 1,
@@ -145,7 +145,7 @@ fun ControlPanel(
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
-                                text = "路网已就绪 (${routeResult.formatDistanceKm()})",
+                                text = "Route ready (${routeResult.formatDistanceKm()})",
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Bold),
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
@@ -160,10 +160,10 @@ fun ControlPanel(
                             )
                             Text(
                                 text = when (selectionMode) {
-                                    SelectionMode.SET_START -> "请点击地图或搜索设置【起点】"
-                                    SelectionMode.SET_END -> "请点击地图或搜索设置【终点】"
-                                    SelectionMode.SET_MOCK -> "请点击地图设置【虚拟位置】"
-                                    SelectionMode.NONE -> "点击地图重选起点"
+                                    SelectionMode.SET_START -> "Tap the map or search to set the start point"
+                                    SelectionMode.SET_END -> "Tap the map or search to set the destination"
+                                    SelectionMode.SET_MOCK -> "Tap the map to set the virtual location"
+                                    SelectionMode.NONE -> "点击地图Reselect起点"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface,
@@ -178,7 +178,7 @@ fun ControlPanel(
                             onClick = onCancelMockPick,
                             contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)
                         ) {
-                            Text(text = "取消", style = MaterialTheme.typography.labelSmall)
+                            Text(text = "Cancel", style = MaterialTheme.typography.labelSmall)
                         }
                     }
 
@@ -205,13 +205,13 @@ fun ControlPanel(
                                 modifier = Modifier.size(15.dp)
                             )
                             Spacer(modifier = Modifier.width(3.dp))
-                            Text(text = "重选", style = MaterialTheme.typography.labelSmall)
+                            Text(text = "Reselect", style = MaterialTheme.typography.labelSmall)
                         }
                     }
 
                     Icon(
                         imageVector = if (isExpanded) Icons.Default.KeyboardArrowDown else Icons.Default.KeyboardArrowUp,
-                        contentDescription = if (isExpanded) "收起" else "展开",
+                        contentDescription = if (isExpanded) "Collapse" else "Expand",
                         modifier = Modifier
                             .size(36.dp)
                             .padding(6.dp),
@@ -233,7 +233,7 @@ fun ControlPanel(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "配速调节",
+                            text = "Pace",
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -265,10 +265,10 @@ fun ControlPanel(
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        SpeedChip(label = "🚶 散步 3.5 km/h", targetSpeed = 3.5, currentSpeed = config.speedKmH) { onSpeedChange(3.5) }
-                        SpeedChip(label = "🚶 健走 5.0 km/h", targetSpeed = 5.0, currentSpeed = config.speedKmH) { onSpeedChange(5.0) }
-                        SpeedChip(label = "🏃 慢跑 8.0 km/h", targetSpeed = 8.0, currentSpeed = config.speedKmH) { onSpeedChange(8.0) }
-                        SpeedChip(label = "🏃 畅跑 12.0 km/h", targetSpeed = 12.0, currentSpeed = config.speedKmH) { onSpeedChange(12.0) }
+                        SpeedChip(label = "🚶 Walk 3.5 km/h", targetSpeed = 3.5, currentSpeed = config.speedKmH) { onSpeedChange(3.5) }
+                        SpeedChip(label = "🚶 Brisk walk 5.0 km/h", targetSpeed = 5.0, currentSpeed = config.speedKmH) { onSpeedChange(5.0) }
+                        SpeedChip(label = "🏃 Jog 8.0 km/h", targetSpeed = 8.0, currentSpeed = config.speedKmH) { onSpeedChange(8.0) }
+                        SpeedChip(label = "🏃 Run 12.0 km/h", targetSpeed = 12.0, currentSpeed = config.speedKmH) { onSpeedChange(12.0) }
                     }
 
                     // GPS Noise Switch
@@ -288,7 +288,7 @@ fun ControlPanel(
                                 tint = if (config.enableGpsDrift) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = "GPS 微漂移扰动 (抗反作弊)",
+                                text = "GPS micro-drift (anti-detection)",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -324,7 +324,7 @@ fun ControlPanel(
                             ) {
                                 Icon(imageVector = Icons.Default.Pause, contentDescription = null)
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(text = "暂停", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(text = "Pause", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             }
 
                             // Stop Button
@@ -341,7 +341,7 @@ fun ControlPanel(
                             ) {
                                 Icon(imageVector = Icons.Default.Stop, contentDescription = null)
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(text = "结束", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(text = "Stop", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             }
                         } else if (isPaused) {
                             // Resume Button
@@ -358,7 +358,7 @@ fun ControlPanel(
                             ) {
                                 Icon(imageVector = Icons.Default.PlayArrow, contentDescription = null)
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(text = "继续", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(text = "Resume", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             }
 
                             // Stop Button
@@ -375,7 +375,7 @@ fun ControlPanel(
                             ) {
                                 Icon(imageVector = Icons.Default.Stop, contentDescription = null)
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(text = "结束", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                                Text(text = "Stop", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                             }
                         } else {
                             // Start Button (disabled while planning / without route; relabeled after completion)
@@ -402,7 +402,7 @@ fun ControlPanel(
                                         )
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text(
-                                            text = "正在规划路网...",
+                                            text = "Planning route...",
                                             fontSize = 15.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -411,7 +411,7 @@ fun ControlPanel(
                                         Icon(imageVector = Icons.Default.Replay, contentDescription = null)
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text(
-                                            text = "重新开始仿真",
+                                            text = "Restart simulation",
                                             fontSize = 15.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -420,7 +420,7 @@ fun ControlPanel(
                                         Icon(imageVector = Icons.Default.PlayArrow, contentDescription = null)
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text(
-                                            text = if (routeResult != null) "开始运动仿真" else "请先选点规划路线",
+                                            text = if (routeResult != null) "Start movement simulation" else "Select route points first",
                                             fontSize = 15.sp,
                                             fontWeight = FontWeight.Bold
                                         )
@@ -459,13 +459,13 @@ private fun CompactActionButton(
                 CompactIconButton(
                     onClick = onPauseClick,
                     icon = Icons.Default.Pause,
-                    contentDescription = "暂停",
+                    contentDescription = "Pause",
                     tint = MaterialTheme.colorScheme.tertiary
                 )
                 CompactIconButton(
                     onClick = onStopClick,
                     icon = Icons.Default.Stop,
-                    contentDescription = "结束",
+                    contentDescription = "Stop",
                     tint = MaterialTheme.colorScheme.error
                 )
             }
@@ -473,13 +473,13 @@ private fun CompactActionButton(
                 CompactIconButton(
                     onClick = onResumeClick,
                     icon = Icons.Default.PlayArrow,
-                    contentDescription = "继续",
+                    contentDescription = "Resume",
                     tint = MaterialTheme.colorScheme.primary
                 )
                 CompactIconButton(
                     onClick = onStopClick,
                     icon = Icons.Default.Stop,
-                    contentDescription = "结束",
+                    contentDescription = "Stop",
                     tint = MaterialTheme.colorScheme.error
                 )
             }
@@ -487,7 +487,7 @@ private fun CompactActionButton(
                 CompactIconButton(
                     onClick = onStartClick,
                     icon = Icons.Default.Replay,
-                    contentDescription = "重新开始仿真",
+                    contentDescription = "Restart simulation",
                     tint = MaterialTheme.colorScheme.secondary
                 )
             }
@@ -496,7 +496,7 @@ private fun CompactActionButton(
                     CompactIconButton(
                         onClick = onStartClick,
                         icon = Icons.Default.PlayArrow,
-                        contentDescription = "开始运动仿真",
+                        contentDescription = "Start movement simulation",
                         tint = MaterialTheme.colorScheme.secondary
                     )
                 }
