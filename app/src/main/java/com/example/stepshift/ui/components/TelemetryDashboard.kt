@@ -50,7 +50,7 @@ fun TelemetryDashboard(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 MetricTile(
-                    title = "当前配速",
+                    title = "Current pace",
                     value = "%.1f".format(snapshot.speedKmH),
                     unit = "km/h",
                     icon = Icons.Default.Speed,
@@ -61,9 +61,9 @@ fun TelemetryDashboard(
                 Spacer(modifier = Modifier.width(8.dp))
 
                 MetricTile(
-                    title = "累计步数",
+                    title = "Total steps",
                     value = "%,d".format(snapshot.currentSteps),
-                    unit = "步",
+                    unit = "steps",
                     icon = Icons.Default.DirectionsWalk,
                     iconTint = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.weight(1f)
@@ -72,7 +72,7 @@ fun TelemetryDashboard(
                 Spacer(modifier = Modifier.width(8.dp))
 
                 MetricTile(
-                    title = "运动里程",
+                    title = "Distance",
                     value = if (snapshot.totalDistanceMeters >= 1000.0) {
                         "%.2f".format(snapshot.totalDistanceMeters / 1000.0)
                     } else {
@@ -96,18 +96,18 @@ fun TelemetryDashboard(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "已耗时: ${snapshot.formatElapsedTime()}",
+                            text = "Elapsed: ${snapshot.formatElapsedTime()}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = "进度: ${(snapshot.progressPercent * 100).toInt()}%",
+                            text = "Progress: ${(snapshot.progressPercent * 100).toInt()}%",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "预计剩余: ${snapshot.formatRemainingTime()}",
+                            text = "Estimated remaining: ${snapshot.formatRemainingTime()}",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -138,16 +138,16 @@ fun TelemetryDashboard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                SubMetricItem(label = "步频", value = "${snapshot.cadenceSpm} spm")
-                SubMetricItem(label = "步幅", value = "%.2fm".format(snapshot.strideLengthMeters))
-                SubMetricItem(label = "航向", value = "${snapshot.currentBearing.toInt()}° ${snapshot.getBearingCardinal()}")
+                SubMetricItem(label = "steps频", value = "${snapshot.cadenceSpm} spm")
+                SubMetricItem(label = "steps幅", value = "%.2fm".format(snapshot.strideLengthMeters))
+                SubMetricItem(label = "Heading", value = "${snapshot.currentBearing.toInt()}° ${snapshot.getBearingCardinal()}")
                 SubMetricItem(
-                    label = "状态",
+                    label = "Status",
                     value = when (snapshot.status) {
-                        SimulationStatus.IDLE -> "就绪"
-                        SimulationStatus.RUNNING -> "仿真中"
-                        SimulationStatus.PAUSED -> "已暂停"
-                        SimulationStatus.COMPLETED -> "已到达"
+                        SimulationStatus.IDLE -> "Ready"
+                        SimulationStatus.RUNNING -> "Simulating"
+                        SimulationStatus.PAUSED -> "Paused"
+                        SimulationStatus.COMPLETED -> "Arrived"
                     }
                 )
             }
