@@ -20,14 +20,14 @@ import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * Zepp Life (小米运动 / 华米) cloud client implementing the public mimotion flow:
+ * Zepp Life cloud client implementing the public Mi Motion flow:
  *  1. POST api-user.zepp.com/v2/registrations/tokens (AES-128-CBC encrypted form,
  *     303 redirect carries the short-lived access token in the Location header)
  *  2. POST account.huami.com/v2/client/login -> login_token / app_token / user_id
  *  3. POST api-mifit-cn.huami.com/v1/data/band_data.json with a URL-encoded band
  *     payload whose summary step total is replaced by the requested count
  *
- * After binding 小米运动 as a data source in WeChat (微信运动 -> 设置 -> 数据来源),
+ * After configuring Zepp Life as a data source in a supported app:
  * the uploaded steps surface in WeChat/QQ/Alipay sport rankings.
  */
 class ZeppApiClient {
