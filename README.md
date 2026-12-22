@@ -116,3 +116,9 @@ This project is intended for Android developer testing, sensor-simulation educat
 ## License
 
 This project is licensed under the [Apache-2.0 License](LICENSE).
+
+---
+
+## Automated build
+
+Every push to `main` runs the GitHub Actions APK build. Open the repository's **Actions** tab and download the `StepShift-debug-apk` artifact from a successful run.
