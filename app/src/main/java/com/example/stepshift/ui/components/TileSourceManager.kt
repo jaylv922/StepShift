@@ -11,7 +11,7 @@ import org.osmdroid.util.MapTileIndex
 object TileSourceManager {
 
     /**
-     * Amap vector street map (国内直连 ~15ms 延迟，清晰街道与中文地名)
+     * Amap vector street map (direct connection in China (~15 ms latency), clear streets and Chinese place names)
      */
     val AMAP_VECTOR: ITileSource = object : OnlineTileSourceBase(
         "AutoNavi-Vector",
@@ -59,7 +59,7 @@ object TileSourceManager {
     }
 
     /**
-     * Official OpenStreetMap标准瓦片 (需代理)
+     * Official OpenStreetMap标准瓦片 (proxy may be required)
      */
     val OSM_MAPNIK: ITileSource = TileSourceFactory.MAPNIK
 
@@ -69,7 +69,7 @@ object TileSourceManager {
      * before drawing, and screen taps converted back to WGS-84.
      *
      * NOTE: the two AMap endpoints differ! The `wprd0x` vector endpoint (style=7)
-     * serves WGS-84-aligned tiles (the community-known 无偏移 source), while the
+     * serves WGS-84-aligned tiles (the community-known unaligned source), while the
      * `webst0x` satellite endpoint (style=6) serves GCJ-02-offset tiles.
      */
     data class TileSourceSpec(
