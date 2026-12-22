@@ -163,7 +163,7 @@ fun ControlPanel(
                                     SelectionMode.SET_START -> "Tap the map or search to set the start point"
                                     SelectionMode.SET_END -> "Tap the map or search to set the destination"
                                     SelectionMode.SET_MOCK -> "Tap the map to set the virtual location"
-                                    SelectionMode.NONE -> "点击地图Reselect起点"
+                                    SelectionMode.NONE -> "Tap the map to reselect the start point"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface,
