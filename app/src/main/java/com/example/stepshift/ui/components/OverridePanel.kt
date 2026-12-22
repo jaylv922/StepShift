@@ -80,7 +80,7 @@ fun OverrideStatusCard(
                 if (overrideSteps != null) {
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "→虚拟 %,d".format(overrideSteps),
+                        text = "→ Virtual %,d".format(overrideSteps),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.secondary
@@ -97,10 +97,10 @@ fun OverrideStatusCard(
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
                     text = when {
-                        isSimulating -> "仿真驱动中"
+                        isSimulating -> "Route-driven"
                         mockLocation != null -> "%.3f, %.3f".format(mockLocation.latitude, mockLocation.longitude) +
-                                if (isFixedInjectEnabled) " · 注入中" else ""
-                        else -> "未设置虚拟位置"
+                                if (isFixedInjectEnabled) " · Injecting" else ""
+                        else -> "No virtual location set"
                     },
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
@@ -112,7 +112,7 @@ fun OverrideStatusCard(
                 )
                 Icon(
                     imageVector = Icons.Default.KeyboardArrowDown,
-                    contentDescription = "展开",
+                    contentDescription = "Expand",
                     modifier = Modifier
                         .size(20.dp)
                         .padding(2.dp),
@@ -141,15 +141,15 @@ fun OverrideStatusCard(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "步数",
+                    text = "Steps",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = when {
-                        sensorSteps != null -> "%,d 步".format(sensorSteps)
-                        else -> "传感器不可用"
+                        sensorSteps != null -> "%,d steps".format(sensorSteps)
+                        else -> "Sensor unavailable"
                     },
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.onSurface,
@@ -164,7 +164,7 @@ fun OverrideStatusCard(
                         color = MaterialTheme.colorScheme.secondaryContainer
                     ) {
                         Text(
-                            text = "虚拟 %,d".format(overrideSteps),
+                            text = "Virtual %,d".format(overrideSteps),
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
@@ -173,7 +173,7 @@ fun OverrideStatusCard(
                     }
                 }
                 Spacer(modifier = Modifier.weight(1f))
-                CompactEditButton(onClick = onEditSteps, label = "改步数")
+                CompactEditButton(onClick = onEditSteps, label = "改Steps")
             }
 
             HorizontalDivider(
@@ -196,16 +196,16 @@ fun OverrideStatusCard(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "定位",
+                    text = "Location",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = when {
-                        isSimulating -> "仿真驱动中"
-                        mockLocation != null -> "虚拟 %.4f, %.4f".format(mockLocation.latitude, mockLocation.longitude)
-                        else -> "未设置虚拟位置"
+                        isSimulating -> "Route-driven"
+                        mockLocation != null -> "Virtual %.4f, %.4f".format(mockLocation.latitude, mockLocation.longitude)
+                        else -> "No virtual location set"
                     },
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                     color = if (isSimulating || mockLocation != null) MaterialTheme.colorScheme.onSurface
@@ -221,7 +221,7 @@ fun OverrideStatusCard(
                         color = MaterialTheme.colorScheme.primaryContainer
                     ) {
                         Text(
-                            text = "注入中",
+                            text = "Injecting",
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
@@ -230,12 +230,12 @@ fun OverrideStatusCard(
                     }
                 }
                 Spacer(modifier = Modifier.weight(1f))
-                CompactEditButton(onClick = onEditLocation, label = "改定位")
+                CompactEditButton(onClick = onEditLocation, label = "改Location")
                 Spacer(modifier = Modifier.width(2.dp))
                 IconButton(onClick = onToggleExpand, modifier = Modifier.size(26.dp)) {
                     Icon(
                         imageVector = Icons.Default.KeyboardArrowUp,
-                        contentDescription = "收起",
+                        contentDescription = "Collapse",
                         modifier = Modifier.size(18.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -330,13 +330,13 @@ fun StepOverrideDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "单独修改步数",
+                            text = "单独修改Steps",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "关闭")
+                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close")
                     }
                 }
 
@@ -354,12 +354,12 @@ fun StepOverrideDialog(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "设备计步传感器 (开机累计): " + (sensorSteps?.let { "%,d 步".format(it) } ?: "不可用"),
+                            text = "Hardware step-counter sensor (since boot): " + (sensorSteps?.let { "%,d steps".format(it) } ?: "不可用"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = if (overrideSteps != null) "当前虚拟步数: %,d 步".format(overrideSteps) else "尚未设置虚拟步数",
+                            text = if (overrideSteps != null) "当前虚拟Steps: %,d steps".format(overrideSteps) else "尚Not set虚拟Steps",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
                             color = if (overrideSteps != null) MaterialTheme.colorScheme.secondary
@@ -371,8 +371,8 @@ fun StepOverrideDialog(
                 OutlinedTextField(
                     value = input,
                     onValueChange = { input = it.filter { ch -> ch.isDigit() }.take(9) },
-                    label = { Text("目标步数") },
-                    suffix = { Text("步") },
+                    label = { Text("目标Steps") },
+                    suffix = { Text("steps") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()
@@ -381,24 +381,24 @@ fun StepOverrideDialog(
                 // ---- Push channels (first-use choice, persisted) ----
                 HorizontalDivider()
                 Text(
-                    text = "推送渠道 (可多选)",
+                    text = "Destinations (select multiple)",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
 
                 ChannelCheckRow(
-                    label = "系统健康 (Health Connect，推荐)",
+                    label = "Health Connect (recommended)",
                     checked = chHealthConnect,
                     onCheckedChange = { onChannelsChange(it, chZepp, chLsposed) }
                 )
                 ChannelCheckRow(
-                    label = "小米运动云同步 (微信/QQ/支付宝)",
+                    label = "小米运动云同steps (微信/QQ/支付宝)",
                     checked = chZepp,
                     onCheckedChange = { onChannelsChange(chHealthConnect, it, chLsposed) }
                 )
                 ChannelCheckRow(
-                    label = "LSPosed 传感器注入 (需装模块)",
+                    label = "LSPosed sensor integration (module required)",
                     checked = chLsposed,
                     onCheckedChange = { onChannelsChange(chHealthConnect, chZepp, it) }
                 )
@@ -407,7 +407,7 @@ fun StepOverrideDialog(
                     OutlinedTextField(
                         value = zeppEmail,
                         onValueChange = { onZeppCredentialsChange(it, zeppPassword) },
-                        label = { Text("小米运动 (Zepp) 邮箱") },
+                        label = { Text("Zepp account email") },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                         modifier = Modifier.fillMaxWidth()
@@ -415,14 +415,14 @@ fun StepOverrideDialog(
                     OutlinedTextField(
                         value = zeppPassword,
                         onValueChange = { onZeppCredentialsChange(zeppEmail, it) },
-                        label = { Text("小米运动密码 (仅保存本机)") },
+                        label = { Text("Zepp password (stored locally)") },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth()
                     )
                     Text(
-                        text = "需在微信「我→设置→通用→辅助功能→微信运动→数据来源」中绑定小米运动，同步后排行榜即显示该步数。",
+                        text = "需在微信「我→设置→通用→辅助功能→微信运动→数据来源」中绑定小米运动，同steps后排行榜即显示该Steps。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 11.sp
@@ -432,9 +432,9 @@ fun StepOverrideDialog(
                 if (chLsposed) {
                     Text(
                         text = if (lsposedModuleActive) {
-                            "✓ 模块已激活，传感器钩子运行中；作用域勾选微信/QQ/支付宝并重启目标应用后即生效。"
+                            "✓ Module active; sensor hook is running. Configure an authorized test app in the LSPosed scope and restart it."
                         } else {
-                            "⚠ 模块未激活或未安装：请在 LSPosed 管理器启用模块并勾选作用域 (详见 设置 → LSPosed 步数注入模块)，否则该渠道不会推送步数。"
+                            "⚠ 模块未激活或未安装：请在 LSPosed 管理器启用模块并勾选作用域 (详见 设置 → LSPosed Steps注入模块)，否则该渠道不会推送Steps。"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = if (lsposedModuleActive) MaterialTheme.colorScheme.secondary
@@ -444,7 +444,7 @@ fun StepOverrideDialog(
                 }
 
                 Text(
-                    text = "应用后将按所选渠道推送虚拟步数（Health Connect 写入系统步数页，与真实步数叠加显示；小米运动走云端同步；LSPosed 改传感器读数）。\n首次使用 Health Connect 请在系统「数据管理 → 数据源和优先级」中添加 StepShift。",
+                    text = "Apply后将按所选渠道推送虚拟Steps（Health Connect 写入系统Steps页，与真实Steps叠加显示；小米运动走云端同steps；LSPosed 改传感器读数）。\n首次使用 Health Connect 请在系统「数据管理 → 数据源和优先级」中添加 StepShift。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -462,7 +462,7 @@ fun StepOverrideDialog(
                             modifier = Modifier.weight(1f),
                             shape = RoundedCornerShape(12.dp)
                         ) {
-                            Text("清除虚拟")
+                            Text("Clear virtual data")
                         }
                     }
                     Button(
@@ -478,7 +478,7 @@ fun StepOverrideDialog(
                     ) {
                         Icon(imageVector = Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("应用", fontWeight = FontWeight.Bold)
+                        Text("Apply", fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -564,13 +564,13 @@ fun LocationOverrideDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "单独修改定位",
+                            text = "单独修改Location",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                     }
                     IconButton(onClick = onDismiss) {
-                        Icon(imageVector = Icons.Default.Close, contentDescription = "关闭")
+                        Icon(imageVector = Icons.Default.Close, contentDescription = "Close")
                     }
                 }
 
@@ -590,13 +590,13 @@ fun LocationOverrideDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "真实位置",
+                                text = "Real location",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Text(
                                 text = realLocation?.let { "%.5f, %.5f".format(it.latitude, it.longitude) }
-                                    ?: "未获取（定位未开启或不可用）",
+                                    ?: "未获取（Location未开启或不可用）",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (realLocation != null) MaterialTheme.colorScheme.onSurface
@@ -606,7 +606,7 @@ fun LocationOverrideDialog(
                         IconButton(onClick = onRefreshReal) {
                             Icon(
                                 imageVector = Icons.Default.Refresh,
-                                contentDescription = "刷新真实位置",
+                                contentDescription = "刷新Real location",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -627,13 +627,13 @@ fun LocationOverrideDialog(
                             .padding(12.dp)
                     ) {
                         Text(
-                            text = "虚拟位置" + if (isSimulating) "（仿真运行中由路线驱动）" else "",
+                            text = "Virtual location" + if (isSimulating) " (route-driven during simulation)" else "",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
                             text = mockLocation?.let { "%.5f, %.5f".format(it.latitude, it.longitude) }
-                                ?: "未设置",
+                                ?: "Not set",
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Bold,
                             color = if (mockLocation != null) MaterialTheme.colorScheme.onSurface
@@ -656,7 +656,7 @@ fun LocationOverrideDialog(
                     ) {
                         Icon(imageVector = Icons.Default.MyLocation, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("同步真实", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                        Text("同steps真实", style = MaterialTheme.typography.labelMedium, maxLines = 1)
                     }
                     OutlinedButton(
                         onClick = {
@@ -669,7 +669,7 @@ fun LocationOverrideDialog(
                     ) {
                         Icon(imageVector = Icons.Default.Map, contentDescription = null, modifier = Modifier.size(15.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("地图选点", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                        Text("Choose on map", style = MaterialTheme.typography.labelMedium, maxLines = 1)
                     }
                     OutlinedButton(
                         onClick = { showManualInput = !showManualInput },
@@ -683,7 +683,7 @@ fun LocationOverrideDialog(
                             modifier = Modifier.size(15.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("输入坐标", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                        Text("Enter coordinates", style = MaterialTheme.typography.labelMedium, maxLines = 1)
                     }
                 }
 
@@ -695,7 +695,7 @@ fun LocationOverrideDialog(
                         OutlinedTextField(
                             value = latInput,
                             onValueChange = { latInput = it },
-                            label = { Text("纬度") },
+                            label = { Text("Latitude") },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             modifier = Modifier.weight(1f)
@@ -703,7 +703,7 @@ fun LocationOverrideDialog(
                         OutlinedTextField(
                             value = lonInput,
                             onValueChange = { lonInput = it },
-                            label = { Text("经度") },
+                            label = { Text("Longitude") },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             modifier = Modifier.weight(1f)
@@ -723,7 +723,7 @@ fun LocationOverrideDialog(
                     ) {
                         Icon(imageVector = Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("应用坐标", fontWeight = FontWeight.Bold)
+                        Text("Apply坐标", fontWeight = FontWeight.Bold)
                     }
                 }
 
@@ -737,13 +737,13 @@ fun LocationOverrideDialog(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "定点注入 (持续锁定系统位置)",
+                            text = "Fixed-location injection (continuously lock system location)",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold
                         )
                         Text(
-                            text = if (isSimulating) "仿真运行中不可用，位置由路线驱动"
-                            else "开启后其他 App 的定位将被持续固定在虚拟位置",
+                            text = if (isSimulating) "Unavailable during simulation; the route controls location"
+                            else "开启后其他 App 的Location将被持续固定在Virtual location",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 11.sp
