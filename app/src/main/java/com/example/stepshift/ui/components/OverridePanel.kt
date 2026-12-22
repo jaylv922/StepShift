@@ -330,7 +330,7 @@ fun StepOverrideDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "单独修Edit steps",
+                            text = "Edit steps independently",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -564,7 +564,7 @@ fun LocationOverrideDialog(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "单独修Edit location",
+                            text = "Edit location independently",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
@@ -596,7 +596,7 @@ fun LocationOverrideDialog(
                             )
                             Text(
                                 text = realLocation?.let { "%.5f, %.5f".format(it.latitude, it.longitude) }
-                                    ?: "未获取（Location未开启或Unavailable）",
+                                    ?: "Unavailable (location disabled or unavailable)",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (realLocation != null) MaterialTheme.colorScheme.onSurface
