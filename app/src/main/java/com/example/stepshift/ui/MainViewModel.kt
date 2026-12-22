@@ -118,7 +118,7 @@ class MainViewModel(
     val isFixedInjectEnabled: StateFlow<Boolean> = _isFixedInjectEnabled.asStateFlow()
 
     // ---- Push channels for the standalone step override ----
-    // Health Connect (system dashboard), Zepp cloud (WeChat/QQ/Alipay via 小米运动
+    // Health Connect (system dashboard), Zepp cloud (WeChat/QQ/Alipay via Zepp Life
     // data-source binding), LSPosed sensor hook (file-synced spoof value)
     private val _chHealthConnect = MutableStateFlow(true)
     val chHealthConnect: StateFlow<Boolean> = _chHealthConnect.asStateFlow()
@@ -468,7 +468,7 @@ class MainViewModel(
         if (enabled) {
             val status = snapshot.value.status
             if (status == SimulationStatus.RUNNING || status == SimulationStatus.PAUSED) {
-                viewModelScope.launch { _toastMessage.emit("仿真运行中，虚拟位置由路线驱动") }
+                viewModelScope.launch { _toastMessage.emit("Simulation is running; the route controls the virtual location") }
                 return
             }
             // B5: without Root/mock privilege the injection fails silently — refuse
@@ -501,7 +501,7 @@ class MainViewModel(
         persistOverrideState()
         viewModelScope.launch {
             // Feedback first — the multi-pulse + root boost runs in the background (C1)
-            _toastMessage.emit("Virtual step count sent: $steps 步")
+            _toastMessage.emit("Virtual step count sent: $steps steps")
             val ctx = appContext
             if (ctx != null) {
                 // Multiple pulses: some health apps only sample the counter on screen-on
@@ -537,7 +537,7 @@ class MainViewModel(
                     }
                 }
             }
-            // Zepp cloud channel (WeChat/QQ/Alipay via 小米运动 data-source binding)
+            // Zepp cloud channel (WeChat/QQ/Alipay via Zepp Life data-source binding)
             if (_chZepp.value) {
                 val email = _zeppEmail.value
                 val password = _zeppPassword.value
@@ -933,7 +933,7 @@ class MainViewModel(
                 if (route.isFallbackDirect) {
                     _toastMessage.emit("Route planning complete (offline smooth-fallback mode)")
                 } else {
-                    _toastMessage.emit("Route planned successfully. Total distance: ${route.formatDistanceKm()}，预计 ${route.formatDuration()}")
+                    _toastMessage.emit("Route planned successfully. Total distance: ${route.formatDistanceKm()}，Estimated ${route.formatDuration()}")
                 }
             }.onFailure { error ->
                 _toastMessage.emit("Route planning failed: ${error.message}")
