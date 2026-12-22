@@ -95,9 +95,9 @@ fun MapViewContainer(
     var appliedTileSourceIndex by remember { mutableIntStateOf(-1) }
 
     // Marker icons are immutable — create once instead of every recomposition.
-    val startMarkerIcon = remember(context) { createCircleMarkerDrawable(ctx = context, colorHex = "#00E676", label = "起") }
-    val endMarkerIcon = remember(context) { createCircleMarkerDrawable(ctx = context, colorHex = "#FF5252", label = "终") }
-    val mockMarkerIcon = remember(context) { createCircleMarkerDrawable(ctx = context, colorHex = "#7C4DFF", label = "虚") }
+    val startMarkerIcon = remember(context) { createCircleMarkerDrawable(ctx = context, colorHex = "#00E676", label = "S") }
+    val endMarkerIcon = remember(context) { createCircleMarkerDrawable(ctx = context, colorHex = "#FF5252", label = "E") }
+    val mockMarkerIcon = remember(context) { createCircleMarkerDrawable(ctx = context, colorHex = "#7C4DFF", label = "V") }
 
     // Default center = Tiananmen (WGS-84). The initial tile source (index 0) is the
     // WGS-84-aligned AMap vector endpoint, so no projection is needed here.
@@ -297,7 +297,7 @@ fun MapViewContainer(
                     if (startPoint != null) {
                         val marker = Marker(mapView).apply {
                             position = startPoint.toMapGeoPoint()
-                            title = "起点"
+                            title = "S点"
                             icon = startMarkerIcon
                             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                         }
@@ -314,7 +314,7 @@ fun MapViewContainer(
                     if (endPoint != null) {
                         val marker = Marker(mapView).apply {
                             position = endPoint.toMapGeoPoint()
-                            title = "终点"
+                            title = "E点"
                             icon = endMarkerIcon
                             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                         }
@@ -324,7 +324,7 @@ fun MapViewContainer(
                     appliedEnd = endPoint
                 }
 
-                // 3.5 Standalone virtual position marker ("虚") — shown only while no
+                // 3.5 Standalone virtual position marker ("V") — shown only while no
                 // route simulation is driving the walker marker, rebuilt on change.
                 if (mockPoint != appliedMock) {
                     mockMarker?.let { mapView.overlays.remove(it) }
@@ -332,7 +332,7 @@ fun MapViewContainer(
                     if (mockPoint != null) {
                         val marker = Marker(mapView).apply {
                             position = mockPoint.toMapGeoPoint()
-                            title = "虚拟位置 (定点)"
+                            title = "V拟位置 (定点)"
                             icon = mockMarkerIcon
                             setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                         }
@@ -351,7 +351,7 @@ fun MapViewContainer(
                 ) {
                     val bucket = (snapshot.currentBearing / 5f).toInt()
                     val marker = walkerMarker ?: Marker(mapView).apply {
-                        title = "当前运动仿真位置"
+                        title = "Current simulation position"
                         setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
                     }.also { newMarker ->
                         mapView.overlays.add(newMarker)
@@ -389,7 +389,7 @@ fun MapViewContainer(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.94f),
                     contentColor = MaterialTheme.colorScheme.primary
                 ) {
-                    Icon(imageVector = Icons.Default.Layers, contentDescription = "切换地图图层")
+                    Icon(imageVector = Icons.Default.Layers, contentDescription = "Switch map layer")
                 }
 
                 DropdownMenu(
@@ -435,7 +435,7 @@ fun MapViewContainer(
             ) {
                 Icon(
                     imageVector = if (isTrackingEnabled) Icons.Default.Navigation else Icons.Default.MyLocation,
-                    contentDescription = if (isTrackingEnabled) "追踪中 (点击取消追踪)" else "开启视角追踪"
+                    contentDescription = if (isTrackingEnabled) "Tracking (tap to stop)" else "Enable map tracking"
                 )
             }
 
@@ -447,7 +447,7 @@ fun MapViewContainer(
                 containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.94f),
                 contentColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(imageVector = Icons.Default.ZoomIn, contentDescription = "放大")
+                Icon(imageVector = Icons.Default.ZoomIn, contentDescription = "Zoom in")
             }
 
             // Zoom Out Button
@@ -458,7 +458,7 @@ fun MapViewContainer(
                 containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.94f),
                 contentColor = MaterialTheme.colorScheme.primary
             ) {
-                Icon(imageVector = Icons.Default.ZoomOut, contentDescription = "缩小")
+                Icon(imageVector = Icons.Default.ZoomOut, contentDescription = "Zoom out")
             }
         }
     }
