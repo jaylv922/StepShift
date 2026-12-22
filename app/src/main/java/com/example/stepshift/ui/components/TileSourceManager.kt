@@ -11,7 +11,7 @@ import org.osmdroid.util.MapTileIndex
 object TileSourceManager {
 
     /**
-     * 高德矢量街道地图 (国内直连 ~15ms 延迟，清晰街道与中文地名)
+     * Amap vector street map (国内直连 ~15ms 延迟，清晰街道与中文地名)
      */
     val AMAP_VECTOR: ITileSource = object : OnlineTileSourceBase(
         "AutoNavi-Vector",
@@ -35,7 +35,7 @@ object TileSourceManager {
     }
 
     /**
-     * 高德卫星影像图
+     * Amap satellite imagery
      */
     val AMAP_SATELLITE: ITileSource = object : OnlineTileSourceBase(
         "AutoNavi-Satellite",
@@ -59,7 +59,7 @@ object TileSourceManager {
     }
 
     /**
-     * OpenStreetMap 官方标准瓦片 (需代理)
+     * Official OpenStreetMap标准瓦片 (需代理)
      */
     val OSM_MAPNIK: ITileSource = TileSourceFactory.MAPNIK
 
@@ -79,8 +79,8 @@ object TileSourceManager {
     )
 
     val ALL_TILE_SOURCES = listOf(
-        TileSourceSpec("高德街道地图 (推荐)", AMAP_VECTOR, isGcj02 = false),
-        TileSourceSpec("高德卫星地图", AMAP_SATELLITE, isGcj02 = true),
-        TileSourceSpec("OpenStreetMap 官方", OSM_MAPNIK, isGcj02 = false)
+        TileSourceSpec("Amap street map (recommended)", AMAP_VECTOR, isGcj02 = false),
+        TileSourceSpec("Amap satellite map", AMAP_SATELLITE, isGcj02 = true),
+        TileSourceSpec("Official OpenStreetMap", OSM_MAPNIK, isGcj02 = false)
     )
 }
