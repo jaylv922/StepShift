@@ -151,8 +151,8 @@ fun StepShiftApp(
                             Text(
                                 text = when (isRootAvailable) {
                                     true -> "ROOT: OK"
-                                    false -> "NO ROOT (点击赋权)"
-                                    null -> "检测中..."
+                                    false -> "NO ROOT (tap to grant)"
+                                    null -> "Checking..."
                                 },
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
@@ -168,13 +168,13 @@ fun StepShiftApp(
                     IconButton(onClick = { viewModel.loadSampleRoute() }) {
                         Icon(
                             imageVector = Icons.Default.Route,
-                            contentDescription = "加载示例路线",
+                            contentDescription = "Load example route",
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
 
                     IconButton(onClick = { showSettingsDialog = true }) {
-                        Icon(imageVector = Icons.Default.Settings, contentDescription = "设置")
+                        Icon(imageVector = Icons.Default.Settings, contentDescription = "Settings")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
